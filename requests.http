@@ -1,0 +1,36 @@
+@host = http://localhost:8080
+
+### Criar transação (valor em centavos)
+POST {{host}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Mercado",
+  "category": "GROCERIES",
+  "amount": 2550
+}
+
+### Validação: valor zero deve retornar 400
+POST {{host}}/transactions
+Content-Type: application/json
+
+{
+  "description": "Mercado",
+  "category": "GROCERIES",
+  "amount": 0
+}
+
+### Listar por categoria
+GET {{host}}/transactions/GROCERIES
+
+### Total por categoria
+GET {{host}}/transactions/GROCERIES/total
+
+### Últimas 10 transações
+GET {{host}}/transactions/recent
+
+### Resumo do mês atual
+GET {{host}}/transactions/summary
+
+### Resumo de um mês específico
+GET {{host}}/transactions/summary?month=12&year=2026
