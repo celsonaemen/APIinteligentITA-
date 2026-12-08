@@ -48,7 +48,7 @@ export OPENAI_API_KEY="sua_chave"
 ./gradlew test
 ```
 
-O MySQL sobe sozinho pelo `compose.yml`. Na primeira execução com um banco que já tinha dados, o Hibernate adiciona a coluna `created_at`, e as transações antigas ficam sem data (não entram nos resumos mensais). Os testes `*IT` e o `contextLoads` precisam da chave da OpenAI e do banco.
+O MySQL sobe sozinho pelo `compose.yml`. Na primeira execução com um banco que já tinha dados, o Hibernate adiciona a coluna `created_at`, e as transações antigas ficam sem data (não entram nos resumos mensais). O teste `contextLoads` só roda quando a variável `OPENAI_API_KEY` está definida, e nesse caso precisa do banco no ar. Sem a chave, `./gradlew test` roda só os testes unitários.
 
 ## Como testar
 
